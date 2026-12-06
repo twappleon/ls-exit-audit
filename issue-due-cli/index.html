@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IssueDue CLI v1.1.0 — GitHub bounty due-diligence snapshots, hashed and reproducible</title>
+  <meta name="description" content="IssueDue turns any public GitHub bounty issue into a hashed, redacted, machine-readable due-diligence snapshot with reject signals. US$9 one time.">
+  <meta name="theme-color" content="#090b0d">
+  <meta property="og:title" content="IssueDue CLI v1.1.0">
+  <meta property="og:description" content="Screen public GitHub bounty issues with objective reject signals and a stable SHA-256 evidence snapshot. US$9 one time; US$39 single-repo setup service.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0d;
+      --surface: #101316;
+      --surface-2: #15191d;
+      --ink: #f1f4f2;
+      --muted: #9ba4a0;
+      --faint: #68716d;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --accent: #c7f65b;
+      --accent-ink: #101700;
+      --danger: #ff8178;
+      --warn: #f2c66d;
+      --ok: #75d8a3;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(9,11,13,0.92); backdrop-filter: blur(16px); }
+    .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 650; }
+    .brand-mark { width: 26px; height: 26px; border: 1px solid var(--line-strong); display: grid; place-items: center; font: 700 11px/1 var(--mono); color: var(--accent); background: var(--surface); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover { color: var(--ink); }
+    .button { min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 750; cursor: pointer; transition: transform 140ms ease, background 140ms ease; }
+    .button:hover { transform: translateY(-1px); background: #d5ff75; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .button.secondary:hover { background: var(--surface-2); }
+    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font: 600 13px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    h1 { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
+    .lede { max-width: 640px; color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .price-tag { font: 600 14px/1.5 var(--mono); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 10px 14px; background: var(--surface); }
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card.ok h3 { color: var(--ok); }
+    .card.warn h3 { color: var(--warn); }
+    .card.danger h3 { color: var(--danger); }
+    pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; font: 13px/1.6 var(--mono); margin: 0; }
+    .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .table td:first-child { color: var(--muted); width: 42%; }
+    .foot { padding: 36px 0 56px; color: var(--faint); font-size: 13px; }
+    .badge { display: inline-block; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; font: 600 12px/1.6 var(--mono); color: var(--muted); margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top"><span class="brand-mark">ID</span> IssueDue CLI</a>
+      <nav class="nav-links">
+        <a href="#what">What it catches</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#buy">Buy</a>
+        <a class="button compact" href="https://github.com/twappleon/issue-due-cli/issues/new?labels=purchase-request&title=%5BPurchase+request%5D+IssueDue+CLI+US%249" style="min-height:38px;padding:0 14px;font-size:14px;">Start purchase request</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell hero">
+      <div class="eyebrow">Bounty due diligence · GitHub</div>
+      <h1>Know whether a GitHub bounty is real — before you spend a day on it.</h1>
+      <p class="lede">IssueDue CLI pulls the official issue, repository, comments, and timeline for a public bounty; strips the payload to public review fields; hashes a canonical SHA-256 snapshot; and flags the common reasons not to start. One command, zero runtime dependencies, reproducible evidence you can keep in your ledger.</p>
+      <div class="cta-row">
+        <a class="button" href="https://github.com/twappleon/issue-due-cli/issues/new?labels=purchase-request&title=%5BPurchase+request%5D+IssueDue+CLI+US%249">Buy the CLI — US$9</a>
+        <a class="button secondary" href="#buy">Setup service — US$39</a>
+        <span class="price-tag">v1.1.0 · Python 3.10+ · no runtime deps · MIT source</span>
+      </div>
+    </div>
+
+    <section id="what">
+      <h2>What it catches</h2>
+      <div class="grid">
+        <div class="card danger"><h3>Hostile listing content</h3><p>Instructions that request prompts, initialization payloads, secrets, credentials, or environment details — the classic fake-bounty trap.</p></div>
+        <div class="card danger"><h3>Payment-risk language</h3><p>Deposits, staking, private-transfer requirements, token-payment warnings, and amounts that conflict between title and body.</p></div>
+        <div class="card warn"><h3>Competition &amp; lifecycle</h3><p>Competing /claim and /attempt comments, linked pull requests, closed/assigned/archived state, and stale threads with no active funding.</p></div>
+        <div class="card ok"><h3>Reproducible evidence</h3><p>JSON + Markdown report per issue, a stable SHA-256 over the retained official-source snapshot, and explicit manual checks still required — no overclaims.</p></div>
+      </div>
+    </section>
+
+    <section id="batch">
+      <h2>Batch screening (v1.1.0)</h2>
+      <p class="lede" style="margin-bottom:14px">Screen a whole candidate queue in one command and get a consolidated CSV ledger — the run continues past individual API failures with distinct reject / error / pass exit codes.</p>
+      <pre>issue-due --batch candidates.txt --batch-dir evidence/run-001
+# evidence/run-001/summary.csv   ← one row per issue: verdict, signals, snapshot hash</pre>
+      <p class="muted" style="font-size:14px;margin-top:14px">Included live demo: <a href="demo/batch-summary.csv" class="mono" style="color:var(--accent)">demo/batch-summary.csv</a> (10 official issues → 4 REJECT, 6 MANUAL_REVIEW) and <a href="demo/hostile-listing-report.md" class="mono" style="color:var(--accent)">demo/hostile-listing-report.md</a>.</p>
+    </section>
+
+    <section id="evidence">
+      <h2>Verification evidence (v1.1.0, 2026-11-22)</h2>
+      <table class="table">
+        <tr><td>Unit + CLI tests</td><td>10 passed</td></tr>
+        <tr><td>Clean-extract install &amp; tests</td><td>10 passed in a clean environment</td></tr>
+        <tr><td>Clean-extract live batch</td><td>10 official GitHub issues screened, 0 collection errors</td></tr>
+        <tr><td>Artifact integrity</td><td>ZIP integrity passed · secret-pattern scan 0 matches · no generated binaries</td></tr>
+        <tr><td>SHA-256</td><td class="mono">81a44cda…043f4 (dist/issue-due-cli-1.1.0.zip, in <a href="dist/SHA256SUMS" class="mono" style="color:var(--accent)">dist/SHA256SUMS</a>)</td></tr>
+        <tr><td>What it does not claim</td><td>Automation cannot prove funding, sponsor authority, country eligibility, or payment reliability. Every report lists the manual checks that remain.</td></tr>
+      </table>
+    </section>
+
+    <section id="buy">
+      <h2>What you get &amp; how to buy</h2>
+      <div class="grid">
+        <div class="card"><h3>CLI license — US$9, one time</h3><p>The v1.1.0 release ZIP (source + tests + docs), MIT-licensed source, delivered after payment settles. Single-user license for your own screening workflow.</p></div>
+        <div class="card"><h3>Single-repo setup service — US$39</h3><p>I take one repository or issue queue you name, run the import in a clean environment, and deliver verified install + example commands + reproducible output (the same evidence table above, applied to your target). One scope, delivered within 48 hours of payment.</p></div>
+      </div>
+      <p style="margin-top:22px" class="muted"><strong style="color:var(--ink)">Purchase flow.</strong> Open a <a href="https://github.com/twappleon/issue-due-cli/issues/new?labels=purchase-request&title=%5BPurchase+request%5D" class="mono" style="color:var(--accent)">GitHub issue</a> on this repository (label <span class="mono">purchase-request</span>, state CLI or service + which repo/queue). Payment is confirmed case by case before any address or payment link is shared: USDT on TRON (TRC20) or USDT on Solana (SPL) with the exact network confirmed in writing by you first, or a verified card / PayPal / bank route operated by the seller. No payment address is published on this page; you receive yours privately only after the item, network, and delivery are confirmed.</p>
+      <p style="margin-top:14px" class="muted"><strong style="color:var(--ink)">Terms.</strong> See <a href="TERMS.md" style="color:var(--accent)">TERMS.md</a>: single-user license, delivery after payment settles, no refunds after delivery, bug-fix support for 10 working days on the delivered version, no outcome guarantees beyond the delivered evidence.</p>
+    </section>
+
+    <footer class="foot">
+      <div class="shell">
+        <p>Made by an independent developer; no affiliation with GitHub or any bounty platform. Demo reports contain only public GitHub API data. Campaign marker: <span class="mono">utm_source=issue-due-pages</span>.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

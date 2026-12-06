@@ -1,0 +1,11 @@
+source_url,status,verdict,snapshot_sha256,reward_count,claim_comments,linked_prs,blockers,warnings,error
+https://github.com/VeridionLabs/veridion/issues/16,screened,REJECT,1fff74649c190dd3227dd1d2b6c3b040bb7913f3992f682b878855ae81f68b4d,0,3,26,issue_not_open,no_machine_detectable_fixed_reward;existing_competition,
+https://github.com/Emmanuel-Ugochukwu1/auditpulse-core/issues/3,screened,MANUAL_REVIEW,3b868e84cae66a5dfe2f75f5b87e22d0274364ecfce27874873adf071578af77,0,12,30,,no_machine_detectable_fixed_reward;existing_competition,
+https://github.com/Expensify/App/issues/106106,screened,REJECT,d261da84480802be8c7fef3083826991ba78cd2220f468ddcd670e49d5495295,1,0,0,issue_assigned;hostile_listing_content,,
+https://github.com/Expensify/App/issues/106264,screened,REJECT,c3d4b958bf284d99b4dc7a5f642f537ea5e928446ce45d6932621b61b1a2fb6e,1,2,0,issue_assigned,existing_competition,
+https://github.com/bad-antics/lateralus-lang/issues/52,screened,MANUAL_REVIEW,2d66044173d46115f31a0287d8590896ca4e9fe2887099e0436b8e98fa575899,1,1,2,,existing_competition,
+https://github.com/watney-ai/open-source-bounties/issues/1,screened,MANUAL_REVIEW,f6c875d21add2a07aebd5eae5cf9fa71fe5e332279d2d78f19c6a18aa1bdd86f,1,13,19,,existing_competition,
+https://github.com/commaai/opendbc/issues/3426,screened,MANUAL_REVIEW,8056606e83d606d5062b47c0d19e0d0167e71f384e8842a00e6195cf12c3a17a,2,4,2,,multiple_reward_amounts_require_manual_reconciliation;existing_competition,
+https://github.com/microg/GmsCore/issues/580,screened,MANUAL_REVIEW,db0dfb0d8ffd6e7d41f05ce47932a126e0fb0e9552aea09d9ac774fac7e982a4,0,6,0,,no_machine_detectable_fixed_reward;existing_competition,
+https://github.com/react/react/issues/37620,screened,MANUAL_REVIEW,401728dbf15cf804db38682135afe52d83a5911469069aca3c3ddb2d38197800,0,5,17,,no_machine_detectable_fixed_reward;existing_competition,
+https://github.com/inventree/InvenTree/issues/12064,screened,REJECT,9c3f81ada93739e7a75b0b4bf56d01e7d42d1e21623c19c1c19abf6567f399b7,0,1,5,issue_assigned,no_machine_detectable_fixed_reward;existing_competition,
